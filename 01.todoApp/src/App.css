@@ -1,0 +1,12 @@
+h1 {
+  text-align: center;
+  margin: 23px;
+}
+.todo {
+  background-color: #d8d2d2;
+  color: black;
+  width: 444px;
+  min-height: 65dvh;
+  height: fit-content;
+  border-radius: 13px;
+}

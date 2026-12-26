@@ -1,0 +1,21 @@
+@"
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+
+# Local system files
+.DS_Store
+Thumbs.db
+"@ | Add-Content .gitignore

@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: #0f0e0d;
+}
+
+#root {
+  min-height: 100svh;
+}

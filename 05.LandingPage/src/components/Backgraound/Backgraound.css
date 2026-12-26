@@ -1,0 +1,39 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 13, 18, 0.75), rgba(10, 13, 18, 0.15) 70%),
+    linear-gradient(0deg, rgba(10, 13, 18, 0.7), transparent 50%);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 900ms ease,
+    transform 6s ease-out;
+}
+
+.background.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background {
+    transform: none;
+    transition: none;
+  }
+}

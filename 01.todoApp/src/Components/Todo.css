@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,600;0,700;1,700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html body {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+  background: #f5f6ea;
+  font-family: "Urbanist", sans-serif;
+}
+
+html #root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #eef527;
+}
+
+input {
+  height: 100%;
+  outline: none;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(100% - 24px, 440px);
+  height: calc(100dvh - 24px);
+  margin: 12px auto;
+  padding: 24px 22px 14px;
+  text-align: left;
+  color: #fff;
+  background: radial-gradient(circle at 70% 0, #333, #000 45%);
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.app span {
+  color: #eef527;
+}
+
+.app header p,
+.welcome p,
+.todo-list > p,
+.progress p {
+  color: #aaa;
+}
+
+h2 {
+  margin: 0;
+  font-size: 36px;
+  color: #fff;
+}
+
+h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+.welcome {
+  justify-content: flex-end;
+}
+
+.welcome h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 50px;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.start,
+.search,
+.add,
+.pills button,
+.week button,
+nav {
+  background: linear-gradient(120deg, #2b2b2b, #161616);
+  border-radius: 40px;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 50px;
+  padding: 6px 6px 6px 120px;
+}
+
+.add button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.start i,
+nav button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.start i,
+.add button,
+.app .active {
+  color: #000;
+  background: #eef527;
+}
+
+.search,
+.add {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 4px 4px 4px 20px;
+  border: 1px solid #333;
+  transition: border-color 0.2s;
+}
+
+.search:focus-within,
+.add:focus-within {
+  border-color: #eef527;
+}
+
+.add input,
+.search input {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress {
+  position: relative;
+  flex-shrink: 0;
+  padding: 16px 20px;
+  background: linear-gradient(130deg, #3a3a3a, #171717);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.progress strong {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  font-size: 30px;
+  color: #eef527;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 6px;
+  background: repeating-linear-gradient(60deg, #eef527 0 6px, #aaae1d 6px 9px);
+  transition: width 0.3s;
+}
+
+.pills {
+  display: flex;
+  gap: 10px;
+}
+
+.pills button {
+  flex: 1;
+  padding: 8px;
+}
+
+.week {
+  display: flex;
+  justify-content: space-between;
+}
+
+.week button {
+  display: grid;
+  gap: 6px;
+  padding: 10px 4px 4px;
+  font-size: 13px;
+}
+
+.week b {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0006;
+}
+
+.todo-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+nav {
+  display: flex;
+  align-self: center;
+  gap: 10px;
+  padding: 6px;
+}
+
+nav button {
+  background: #222;
+}
