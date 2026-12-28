@@ -1,154 +1,117 @@
-import React from "react"
+import { useState } from "react"
 
-const Navbar = ({ setCatagory }) => {
+const Navbar = ({ setCatagory, setCountry, onSearch }) => {
+  const [searchValue, setSearchValue] = useState("")
+
+  const categories = [
+    "general",
+    "technology",
+    "business",
+    "health",
+    "science",
+    "sports",
+    "entertainment",
+  ]
+
+  const handleSearch = (e) => {
+    e.preventDefault()
+    onSearch(searchValue.trim())
+  }
+
   return (
-    <>
-      <nav
-        className="navbar navbar-expand-lg bg-body-tertiary"
-        data-bs-theme="dark"
-      >
-        <div className="container-fluid">
-          <a className="navbar-brand" href="#">
-            <span
-              className="badge text-bg-secondary fs-
-            4"
-            >
-              News Mag
-            </span>
-          </a>
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
-          <div className="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul
-              className="navbar-nav me-
-            auto mb-2 mb-lg-0"
-            >
-              <li className="nav-item" style={{ cursor: "pointer" }}>
-                <div
-                  className="nav-link active"
-                  aria-current="page"
-                  onClick={() => {
-                    setCatagory("technology")
-                  }}
-                >
-                  Technology
-                </div>
-              </li>
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div className="container-fluid">
+        <a
+          className="navbar-brand"
+          href="/"
+          onClick={() => setCatagory("general")}
+        >
+          <span className="badge text-bg-danger fs-4">News Mag</span>
+        </a>
 
-              <li className="nav-item" style={{ cursor: "pointer" }}>
-                <div
-                  className="nav-link active"
-                  aria-current="page"
-                  onClick={() => {
-                    setCatagory("business")
-                  }}
-                >
-                  Business
-                </div>
-              </li>
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-              <li className="nav-item" style={{ cursor: "pointer" }}>
-                <div
-                  className="nav-link active"
-                  aria-current="page"
-                  onClick={() => {
-                    setCatagory("health")
-                  }}
+        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+            {categories.map((category) => (
+              <li className="nav-item" key={category}>
+                <button
+                  className="nav-link text-capitalize"
+                  type="button"
+                  onClick={() => setCatagory(category)}
                 >
-                  Health
-                </div>
+                  {category}
+                </button>
               </li>
+            ))}
 
-              <li className="nav-item" style={{ cursor: "pointer" }}>
-                <div
-                  className="nav-link active"
-                  aria-current="page"
-                  onClick={() => {
-                    setCatagory("science")
-                  }}
-                >
-                  Science
-                </div>
-              </li>
-
-              <li className="nav-item" style={{ cursor: "pointer" }}>
-                <div
-                  className="nav-link active"
-                  aria-current="page"
-                  onClick={() => {
-                    setCatagory("sports")
-                  }}
-                >
-                  Sports
-                </div>
-              </li>
-
-              <li className="nav-item" style={{ cursor: "pointer" }}>
-                <div
-                  className="nav-link active"
-                  aria-current="page"
-                  onClick={() => {
-                    setCatagory("entertainment")
-                  }}
-                >
-                  Entertainment
-                </div>
-              </li>
-
-              <li className="nav-item dropdown">
-                <a
-                  className="nav-link dropdown-toggle"
-                  href="#"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  Countries
-                </a>
-                <ul className="dropdown-menu">
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      Pakistan
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      US
-                    </a>
-                  </li>
-
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      Other country
-                    </a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-            <form className="d-flex" role="search">
-              <input
-                className="form-control me-2"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-              />
-              <button className="btn btn-outline-success" type="submit">
-                Search
+            <li className="nav-item dropdown">
+              <button
+                className="nav-link dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Countries
               </button>
-            </form>
-          </div>
+
+              <ul className="dropdown-menu">
+                <li>
+                  <button
+                    className="dropdown-item"
+                    onClick={() => setCountry("pk")}
+                  >
+                    Pakistan
+                  </button>
+                </li>
+                <li>
+                  <button
+                    className="dropdown-item"
+                    onClick={() => setCountry("us")}
+                  >
+                    United States
+                  </button>
+                </li>
+                <li>
+                  <button
+                    className="dropdown-item"
+                    onClick={() => setCountry("gb")}
+                  >
+                    United Kingdom
+                  </button>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <form className="d-flex" role="search" onSubmit={handleSearch}>
+            <input
+              className="form-control me-2"
+              type="search"
+              placeholder="Search news..."
+              aria-label="Search news"
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+            />
+
+            <button className="btn btn-outline-danger" type="submit">
+              Search
+            </button>
+          </form>
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   )
 }
+
 export default Navbar
