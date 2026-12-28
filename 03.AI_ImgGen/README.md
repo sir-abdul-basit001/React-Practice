@@ -1,16 +1,34 @@
-# React + Vite
+# ARTGEN
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI image generator studio built with React. It creates images with FLUX.1 Schnell on Cloudflare Workers AI.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Five visual styles
+- Image download
+- Last 8 images saved in the browser with IndexedDB
+- Prompt copy and reuse
+- Ctrl or Cmd + Enter to generate
+- Responsive layout
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The app needs its image generation endpoint running.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Structure
+
+```
+src/
+  components/   ImageGenerator, Sidebar, PromptForm, PreviewCanvas, RecentCreations
+  hooks/        useImageGenerator
+  utils/        generateImage, downloadImage, historyStore
+```
+
+## Author
+
+Abdul Basit

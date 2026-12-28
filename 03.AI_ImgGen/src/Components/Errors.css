@@ -1,0 +1,47 @@
+.error-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 12px;
+  width: min(380px, calc(100% - 32px));
+  padding: 16px;
+  border: 1px solid #eccbc8;
+  border-left: 4px solid #a4332f;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #a4332f;
+  box-shadow: 0 10px 30px rgba(31, 26, 32, 0.18);
+}
+
+.error-toast svg {
+  flex-shrink: 0;
+}
+
+.error-toast strong {
+  color: #1f1a20;
+  font-size: 14px;
+}
+
+.error-toast p {
+  margin: 6px 0 12px;
+  color: #5f5a66;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.error-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.error-actions button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #7a2e66;
+  font-size: 13px;
+  font-weight: 700;
+}
